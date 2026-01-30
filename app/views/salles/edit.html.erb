@@ -1,0 +1,76 @@
+<div class="container">
+  <div class="form-container">
+    <h1>✏️ Modifier la Salle <%= @salle.nom_salle %></h1>
+    
+    <%= form_with(model: @salle, local: true) do |form| %>
+      <!-- Affichage des erreurs -->
+      <% if @salle.errors.any? %>
+        <div class="alert-error">
+          <h3>❌ <%= pluralize(@salle.errors.count, "erreur") %> empêche(nt) la modification :</h3>
+          <ul>
+            <% @salle.errors.full_messages.each do |message| %>
+              <li><%= message %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <!-- Champ : Nom de la salle -->
+      <div class="form-group">
+        <%= form.label :nom_salle, "Nom de la salle *" %>
+        <%= form.text_field :nom_salle, 
+            class: "form-control",
+            autofocus: true %>
+        <small style="color: #666; font-size: 0.9em;">
+          💡 Modifiez le nom de la salle
+        </small>
+      </div>
+
+      <!-- Champ : Série -->
+      <div class="form-group">
+        <%= form.label :serie, "Série / Niveau *" %>
+        <%= form.select :serie,
+            options_for_select([
+              ['Terminale A', 'Tle A'],
+              ['Terminale C', 'Tle C'],
+              ['Terminale D', 'Tle D'],
+              ['Première A', '1ère A'],
+              ['Première C', '1ère C'],
+              ['Première D', '1ère D'],
+              ['Seconde', '2nde'],
+              ['Licence 1', 'L1'],
+              ['Licence 2', 'L2'],
+              ['Licence 3', 'L3'],
+              ['Master 1', 'M1'],
+              ['Master 2', 'M2']
+            ], @salle.serie),
+            {},
+            { class: "form-control" } %>
+        <small style="color: #666; font-size: 0.9em;">
+          💡 Modifiez le niveau de la salle
+        </small>
+      </div>
+
+      <!-- Informations supplémentaires -->
+      <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin: 20px 0;">
+        <p style="margin: 5px 0; color: #666;">
+          <strong>📅 Créée le :</strong> <%= @salle.created_at.strftime("%d/%m/%Y à %H:%M") %>
+        </p>
+        <p style="margin: 5px 0; color: #666;">
+          <strong>👥 Étudiants assignés :</strong> <%= @salle.etudiants.count %>
+        </p>
+      </div>
+
+      <!-- Boutons d'action -->
+      <div class="form-actions">
+        <%= form.submit "💾 Enregistrer les modifications", class: "btn-primary" %>
+        <%= link_to "👁️ Voir la salle", salle_path(@salle), class: "btn-secondary" %>
+        <%= link_to "❌ Annuler", salles_path, class: "btn-secondary" %>
+      </div>
+
+      <p style="margin-top: 20px; color: #999; font-size: 0.9em; text-align: center;">
+        * Champs obligatoires
+      </p>
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,143 @@
+<div class="container">
+  
+  <!-- 🎯 EN-TÊTE DU DASHBOARD -->
+  <div style="text-align: center; margin-bottom: 50px;">
+    <h1 style="font-size: 3em; color: #333; margin-bottom: 15px; font-weight: bold;">
+      🎓 Tableau de Bord
+    </h1>
+    <p style="color: #666; font-size: 1.2em;">
+      Système de Gestion des Étudiants, Salles et Filières
+    </p>
+  </div>
+
+  <!-- 📊 STATISTIQUES PRINCIPALES -->
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; margin-bottom: 50px;">
+    
+    <!-- Carte Total Étudiants -->
+    <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 35px; border-radius: 15px; color: white; box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3); transition: transform 0.3s;"
+         onmouseover="this.style.transform='translateY(-5px)'"
+         onmouseout="this.style.transform='translateY(0)'">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <p style="margin: 0; opacity: 0.9; font-size: 1em; text-transform: uppercase; letter-spacing: 1px;">Total Étudiants</p>
+          <h2 style="margin: 15px 0 0 0; font-size: 3em; font-weight: bold;"><%= @total_etudiants %></h2>
+        </div>
+        <div style="font-size: 4em; opacity: 0.3;">👨‍🎓</div>
+      </div>
+    </div>
+
+    <!-- Carte Total Salles -->
+    <div style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); padding: 35px; border-radius: 15px; color: white; box-shadow: 0 10px 30px rgba(240, 147, 251, 0.3); transition: transform 0.3s;"
+         onmouseover="this.style.transform='translateY(-5px)'"
+         onmouseout="this.style.transform='translateY(0)'">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <p style="margin: 0; opacity: 0.9; font-size: 1em; text-transform: uppercase; letter-spacing: 1px;">Total Salles</p>
+          <h2 style="margin: 15px 0 0 0; font-size: 3em; font-weight: bold;"><%= @total_salles %></h2>
+        </div>
+        <div style="font-size: 4em; opacity: 0.3;">🏫</div>
+      </div>
+    </div>
+
+
+    <!-- Carte Sans Salle -->
+    <div style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); padding: 35px; border-radius: 15px; color: white; box-shadow: 0 10px 30px rgba(250, 112, 154, 0.3); transition: transform 0.3s;"
+         onmouseover="this.style.transform='translateY(-5px)'"
+         onmouseout="this.style.transform='translateY(0)'">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <p style="margin: 0; opacity: 0.9; font-size: 1em; text-transform: uppercase; letter-spacing: 1px;">Sans Salle</p>
+          <h2 style="margin: 15px 0 0 0; font-size: 3em; font-weight: bold;"><%= @etudiants_sans_salle %></h2>
+        </div>
+        <div style="font-size: 4em; opacity: 0.3;">⚠️</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ⚡ ACTIONS RAPIDES -->
+  <div style="background: white; padding: 40px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); margin-bottom: 50px;">
+    <h2 style="color: #333; margin-bottom: 30px; font-size: 1.8em; font-weight: bold; border-bottom: 3px solid #667eea; padding-bottom: 15px;">
+      ⚡ Actions Rapides
+    </h2>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px;">
+      
+      <%= link_to etudiants_path, style: "text-decoration: none;" do %>
+        <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); text-align: center; padding: 30px 20px; display: block; border-radius: 12px; color: white; transition: transform 0.3s, box-shadow 0.3s; box-shadow: 0 5px 15px rgba(0,0,0,0.1);"
+             onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 10px 25px rgba(102, 126, 234, 0.4)'"
+             onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 5px 15px rgba(0,0,0,0.1)'">
+          <div style="font-size: 3em; margin-bottom: 15px;">👨‍🎓</div>
+          <div style="font-weight: bold; font-size: 1.1em;">Voir les Étudiants</div>
+          <div style="font-size: 0.9em; opacity: 0.8; margin-top: 5px;"><%= @total_etudiants %> inscrits</div>
+        </div>
+      <% end %>
+
+      <%= link_to salles_path, style: "text-decoration: none;" do %>
+        <div style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); text-align: center; padding: 30px 20px; display: block; border-radius: 12px; color: white; transition: transform 0.3s, box-shadow 0.3s; box-shadow: 0 5px 15px rgba(0,0,0,0.1);"
+             onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 10px 25px rgba(240, 147, 251, 0.4)'"
+             onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 5px 15px rgba(0,0,0,0.1)'">
+          <div style="font-size: 3em; margin-bottom: 15px;">🏫</div>
+          <div style="font-weight: bold; font-size: 1.1em;">Gérer les Salles</div>
+          <div style="font-size: 0.9em; opacity: 0.8; margin-top: 5px;"><%= @total_salles %> salles</div>
+        </div>
+      <% end %>
+
+
+      <%= link_to new_etudiant_path, style: "text-decoration: none;" do %>
+        <div style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); text-align: center; padding: 30px 20px; display: block; border-radius: 12px; color: white; transition: transform 0.3s, box-shadow 0.3s; box-shadow: 0 5px 15px rgba(0,0,0,0.1);"
+             onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 10px 25px rgba(17, 153, 142, 0.4)'"
+             onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 5px 15px rgba(0,0,0,0.1)'">
+          <div style="font-size: 3em; margin-bottom: 15px;">➕</div>
+          <div style="font-weight: bold; font-size: 1.1em;">Nouvel Étudiant</div>
+          <div style="font-size: 0.9em; opacity: 0.8; margin-top: 5px;">Inscription rapide</div>
+        </div>
+      <% end %>
+
+    </div>
+  </div>
+
+  <!-- 🆕 DERNIERS ÉTUDIANTS INSCRITS -->
+  <div style="background: white; padding: 40px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); margin-bottom: 50px;">
+    <h2 style="color: #333; margin-bottom: 30px; font-size: 1.8em; font-weight: bold; border-bottom: 3px solid #667eea; padding-bottom: 15px;">
+      🆕 Derniers Étudiants Inscrits
+    </h2>
+    
+    <% if @derniers_etudiants.any? %>
+      <div style="display: grid; gap: 15px;">
+        <% @derniers_etudiants.each do |etudiant| %>
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 20px; background: #f8f9fa; border-radius: 10px; border-left: 5px solid #667eea; transition: transform 0.2s, box-shadow 0.2s;"
+               onmouseover="this.style.transform='translateX(5px)'; this.style.boxShadow='0 5px 15px rgba(0,0,0,0.1)'"
+               onmouseout="this.style.transform='translateX(0)'; this.style.boxShadow='none'">
+            <div>
+              <strong style="color: #333; font-size: 1.2em;">
+                <%= etudiant.prenom %> <%= etudiant.nom %>
+              </strong>
+              <div style="color: #666; font-size: 0.95em; margin-top: 8px;">
+                <span style="background: #667eea; color: white; padding: 3px 10px; border-radius: 12px; font-size: 0.85em; margin-right: 10px;">
+                </span>
+                <% if etudiant.salle %>
+                  🏫 Salle <%= etudiant.salle.nom_salle %>
+                <% else %>
+                  ⚠️ Sans salle
+                <% end %>
+              </div>
+            </div>
+            <%= link_to "Voir →", etudiant_path(etudiant), class: "btn-secondary", style: "padding: 10px 25px;" %>
+          </div>
+        <% end %>
+      </div>
+      
+      <div style="text-align: center; margin-top: 25px;">
+        <%= link_to "Voir tous les étudiants →", etudiants_path, class: "btn-primary" %>
+      </div>
+    <% else %>
+      <p style="text-align: center; color: #999; padding: 40px; font-size: 1.1em;">
+        📭 Aucun étudiant inscrit pour le moment.
+      </p>
+      <%= link_to "➕ Inscrire le premier étudiant", new_etudiant_path, class: "btn-primary", style: "display: block; width: fit-content; margin: 20px auto;" %>
+    <% end %>
+  </div>
+
+
+</div>

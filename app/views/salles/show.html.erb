@@ -1,0 +1,130 @@
+<div class="container">
+  <div class="detail-card">
+    <!-- En-tête de la salle -->
+    <div class="detail-header">
+      <h1>🏫 Salle <%= @salle.nom_salle %></h1>
+      <span class="badge"><%= @salle.serie %></span>
+    </div>
+
+    <!-- Informations de la salle -->
+    <div class="detail-content">
+      <div class="detail-row">
+        <strong>📚 Nom de la salle :</strong>
+        <span><%= @salle.nom_salle %></span>
+      </div>
+
+      <div class="detail-row">
+        <strong>📊 Série / Niveau :</strong>
+        <span><%= @salle.serie %></span>
+      </div>
+
+      <div class="detail-row">
+        <strong>👥 Nombre d étudiants :</strong>
+        <span style="font-size: 1.3em; font-weight: bold; color: #667eea;">
+          <%= @salle.nbretu || 0 %> étudiant(s)
+        </span>
+      </div>
+
+      <div class="detail-row">
+        <strong>📅 Créée le :</strong>
+        <span><%= @salle.created_at.strftime("%d/%m/%Y à %H:%M") %></span>
+      </div>
+    </div>
+
+    <!-- SECTION : AJOUTER UN ÉTUDIANT EXISTANT -->
+    <div style="margin-top: 40px; background: #f8f9fa; padding: 25px; border-radius: 15px; border: 2px solid #e0e0e0;">
+      <h2 style="color: #333; margin-bottom: 20px; display: flex; align-items: center;">
+        ➕ Ajouter un étudiant à cette salle
+      </h2>
+
+      <% etudiants_disponibles = Etudiant.where.not(id: @salle.etudiants.pluck(:id)) %>
+      
+      <% if etudiants_disponibles.any? %>
+        <%= form_with url: ajouter_etudiant_salle_path(@salle), method: :post, local: true do |form| %>
+          <div style="display: flex; gap: 15px; align-items: end;">
+            <div style="flex: 1;">
+              <%= label_tag :etudiant_id, "Sélectionner un étudiant", style: "display: block; margin-bottom: 8px; font-weight: bold; color: #333;" %>
+              <%= select_tag :etudiant_id, 
+                  options_from_collection_for_select(etudiants_disponibles.order(:nom, :prenom), :id, 
+                    ->(e) { "#{e.prenom} #{e.nom} -  #{e.salle ? 'Salle ' + e.salle.nom_salle : 'Sans salle'}" }),
+                  { 
+                    class: "form-control",
+                    prompt: "-- Choisir un étudiant --"
+                  } %>
+              <small style="color: #666; display: block; margin-top: 5px;">
+                💡 Seuls les étudiants non encore dans cette salle sont affichés
+              </small>
+            </div>
+            <%= submit_tag "➕ Ajouter", class: "btn-primary", style: "height: 48px; margin-top: 24px;" %>
+          </div>
+        <% end %>
+      <% else %>
+        <div style="text-align: center; padding: 20px; color: #999;">
+          <p style="margin-bottom: 15px;">📭 Tous les étudiants sont déjà assignés à cette salle ou il n'y a pas d'étudiants enregistrés.</p>
+          <%= link_to "➕ Créer un nouvel étudiant", new_etudiant_path, class: "btn-primary" %>
+        </div>
+      <% end %>
+    </div>
+
+    <!-- SECTION : LISTE DES ÉTUDIANTS DE CETTE SALLE -->
+    <div style="margin-top: 40px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 3px solid #667eea;">
+        <h2 style="color: #333; margin: 0;">
+          👨‍🎓 Étudiants dans cette salle
+          <span style="background: #667eea; color: white; padding: 5px 12px; border-radius: 20px; font-size: 0.8em; margin-left: 10px;">
+            <%= @etudiants.count %>
+          </span>
+        </h2>
+      </div>
+
+      <% if @etudiants.any? %>
+        <div class="students-grid">
+          <% @etudiants.each do |etudiant| %>
+            <div class="student-card" style="padding: 20px;">
+              <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 15px;">
+                    <div>
+                    <h4 style="color: #667eea; margin: 0 0 5px 0; font-size: 1.2em;">
+                        <%= etudiant.prenom %> <%= etudiant.nom %>
+                    </h4>
+                    
+                </div>
+              </div>
+              
+              <div style="color: #666; font-size: 0.95em; margin-bottom: 15px;">
+                <p style="margin: 8px 0;">📧 <%= etudiant.email %></p>
+                <p style="margin: 8px 0;">📞 <%= etudiant.numero_telephone || "Non renseigné" %></p>
+                <p style="margin: 8px 0;">🎂 <%= etudiant.date_naissance.strftime("%d/%m/%Y") %></p>
+              </div>
+              
+              <div style="display: flex; gap: 10px;">
+                <%= link_to "👁️ Voir", etudiant_path(etudiant), 
+                    class: "btn-secondary", style: "flex: 1; text-align: center; text-decoration: none;" %>
+                <%= link_to "✏️ Modifier", edit_etudiant_path(etudiant), 
+                    class: "btn-secondary", style: "flex: 1; text-align: center; text-decoration: none;" %>
+                <%= button_to "🚫 Retirer", retirer_etudiant_salle_path(@salle, etudiant_id: etudiant.id), 
+                    method: :delete,
+                    data: { turbo_confirm: "Retirer #{etudiant.prenom} #{etudiant.nom} de cette salle ?" },
+                    class: "btn-danger",
+                    style: "flex: 1; text-align: center;" %>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      <% else %>
+        <div class="empty-state">
+          <p style="font-size: 1.1em;">📭 Aucun étudiant dans cette salle pour le moment.</p>
+          <p style="color: #666; margin-top: 10px;">Utilisez le formulaire ci-dessus pour ajouter des étudiants existants.</p>
+        </div>
+      <% end %>
+    </div>
+
+    <!-- Actions sur la salle -->
+    <div class="detail-actions" style="margin-top: 40px;">
+      <%= link_to "✏️ Modifier cette salle", edit_salle_path(@salle), class: "btn-primary" %>
+      <%= link_to "🗑️ Supprimer cette salle", salle_path(@salle), method: :delete,
+          data: { turbo_method: :delete, turbo_confirm: "⚠️ Êtes-vous sûr ?\n\nLes étudiants ne seront pas supprimés, ils seront juste sans salle." },
+          class: "btn-danger" %>
+      <%= link_to "← Retour à la liste", salles_path, class: "btn-secondary" %>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,73 @@
+<div class="container">
+  <div class="header">
+    <h1>🏫 Gestion des Salles de Classe</h1>
+    <div>
+      <%= link_to "🏠 Accueil", root_path, class: "btn-secondary" %>
+      <%= link_to "➕ Nouvelle Salle", new_salle_path, class: "btn-primary" %>
+    </div>
+  </div>
+
+  <!-- Statistiques rapides -->
+  <div style="background: white; padding: 20px; border-radius: 15px; margin-bottom: 30px; box-shadow: 0 5px 20px rgba(0,0,0,0.1);">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; text-align: center;">
+      <div>
+        <h3 style="color: #667eea; font-size: 2em; margin: 0;"><%= @salles.count %></h3>
+        <p style="color: #666; margin: 5px 0 0 0;">Salles totales</p>
+      </div>
+      <div>
+        <h3 style="color: #667eea; font-size: 2em; margin: 0;"><%= @salles.sum(:nbretu) %></h3>
+        <p style="color: #666; margin: 5px 0 0 0;">Étudiants assignés</p>
+      </div>
+      <div>
+        <h3 style="color: #667eea; font-size: 2em; margin: 0;">
+          <%= (@salles.sum(:nbretu).to_f / @salles.count).round(1) rescue 0 %>
+        </h3>
+        <p style="color: #666; margin: 5px 0 0 0;">Moyenne par salle</p>
+      </div>
+    </div>
+  </div>
+
+  <% if @salles.empty? %>
+    <div class="empty-state">
+      <p>Aucune salle créée pour le moment.</p>
+      <%= link_to "Créer la première salle", new_salle_path, class: "btn-primary" %>
+    </div>
+  <% else %>
+    <div class="students-grid">
+      <% @salles.each do |salle| %>
+        <div class="student-card">
+          <div class="student-header">
+            <h3>🏫 <%= salle.nom_salle %></h3>
+            <span class="badge"><%= salle.serie %></span>
+          </div>
+          
+          <div class="student-info">
+            <p style="font-size: 1.1em; font-weight: bold; color: #667eea;">
+              👥 <%= salle.nbretu || 0 %> étudiant(s)
+            </p>
+            <p>📅 Créée le <%= salle.created_at.strftime("%d/%m/%Y") %></p>
+            
+            <% if salle.etudiants.any? %>
+              <div style="margin-top: 10px; padding: 10px; background: #f8f9fa; border-radius: 5px;">
+                <small style="color: #666;">Derniers inscrits :</small>
+                <% salle.etudiants.order(created_at: :desc).limit(3).each do |e| %>
+                  <div style="font-size: 0.85em; color: #555; margin-top: 3px;">
+                    • <%= e.prenom %> <%= e.nom %>
+                  </div>
+                <% end %>
+              </div>
+            <% end %>
+          </div>
+          
+          <div class="student-actions">
+            <%= link_to "👁️ Voir", salle_path(salle), class: "btn-secondary" %>
+            <%= link_to "✏️ Modifier", edit_salle_path(salle), class: "btn-secondary" %>
+            <%= link_to "🗑️", salle_path(salle), method: :delete,
+                data: { turbo_method: :delete, turbo_confirm: "Êtes-vous sûr ?" },
+                class: "btn-danger" %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+</div>

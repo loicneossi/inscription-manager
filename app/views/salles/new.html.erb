@@ -1,0 +1,66 @@
+<div class="container">
+  <div class="form-container">
+    <h1>🏫 Créer une Nouvelle Salle</h1>
+    
+    <%= form_with(model: @salle, local: true) do |form| %>
+      <!-- Affichage des erreurs -->
+      <% if @salle.errors.any? %>
+        <div class="alert-error">
+          <h3>❌ <%= pluralize(@salle.errors.count, "erreur") %> empêche(nt) l'enregistrement :</h3>
+          <ul>
+            <% @salle.errors.full_messages.each do |message| %>
+              <li><%= message %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <!-- Champ : Nom de la salle -->
+      <div class="form-group">
+        <%= form.label :nom_salle, "Nom de la salle *" %>
+        <%= form.text_field :nom_salle, 
+            class: "form-control", 
+            placeholder: "Ex: A101, B202, Amphi 1...",
+            autofocus: true %>
+        <small style="color: #666; font-size: 0.9em;">
+          💡 Entrez un nom unique pour identifier la salle
+        </small>
+      </div>
+
+      <!-- Champ : Série -->
+      <div class="form-group">
+        <%= form.label :serie, "Série / Niveau *" %>
+        <%= form.select :serie,
+            options_for_select([
+              ['Terminale A', 'Tle A'],
+              ['Terminale C', 'Tle C'],
+              ['Terminale D', 'Tle D'],
+              ['Première A', '1ère A'],
+              ['Première C', '1ère C'],
+              ['Première D', '1ère D'],
+              ['Seconde', '2nde'],
+              ['Licence 1', 'L1'],
+              ['Licence 2', 'L2'],
+              ['Licence 3', 'L3'],
+              ['Master 1', 'M1'],
+              ['Master 2', 'M2']
+            ]),
+            { prompt: 'Sélectionnez une série/niveau' },
+            { class: "form-control" } %>
+        <small style="color: #666; font-size: 0.9em;">
+          💡 Choisissez le niveau d'études de cette salle
+        </small>
+      </div>
+
+      <!-- Boutons d'action -->
+      <div class="form-actions">
+        <%= form.submit "✅ Créer la Salle", class: "btn-primary" %>
+        <%= link_to "❌ Annuler", salles_path, class: "btn-secondary" %>
+      </div>
+
+      <p style="margin-top: 20px; color: #999; font-size: 0.9em; text-align: center;">
+        * Champs obligatoires
+      </p>
+    <% end %>
+  </div>
+</div>

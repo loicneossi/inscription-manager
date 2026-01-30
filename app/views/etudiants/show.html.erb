@@ -1,0 +1,64 @@
+<div class="container">
+  <div class="detail-card">
+        <div class="detail-header">
+        <h1><%= @etudiant.prenom %> <%= @etudiant.nom %></h1>
+        <span class="badge"><%= @etudiant.filiere %></span>
+        </div>
+
+        <div class="detail-content">
+            <div class="detail-row">
+                <strong>📧 Email :</strong>
+                <span><%= @etudiant.email %></span>
+            </div>
+
+            <div class="detail-row">
+                <strong>📞 Téléphone :</strong>
+                <span><%= @etudiant.numero_telephone || "Non renseigné" %></span>
+            </div>
+
+            <div class="detail-row">
+                <strong>🎂 Date de naissance :</strong>
+                <span><%= @etudiant.date_naissance.strftime("%d/%m/%Y") %></span>
+            </div>
+
+            <div class="detail-row">
+                <strong>📚 Filière :</strong>
+                <span><%= @etudiant.filiere %></span>
+            </div>
+
+            <div class="detail-row">
+                <strong>🏫 Salle :</strong>
+                <span>
+                    <% if @etudiant.salle %>
+                        <%= link_to "#{@etudiant.salle.nom_salle} (#{@etudiant.salle.serie})", 
+                            salle_path(@etudiant.salle), 
+                            class: "btn-primary", 
+                            style: "display: inline-block; padding: 8px 15px; margin-left: 10px; text-decoration: none;" %>
+                        <br>
+                        <small style="color: #666; margin-top: 5px; display: block;">
+                        📊 <%= @etudiant.salle.nbretu %> étudiant(s) dans cette salle
+                        </small>
+                    <% else %>
+                        <span style="color: #999;">Non assigné</span>
+                        <%= link_to "➕ Assigner à une salle", salles_path(@salle), 
+                            class: "btn-secondary", 
+                            style: "margin-left: 10px;" %>
+                    <% end %>
+                </span>
+            </div>
+
+            <div class="detail-row">
+                <strong>📅 Inscrit le :</strong>
+                <span><%= @etudiant.created_at.strftime("%d/%m/%Y à %H:%M") %></span>
+            </div>
+        </div>
+
+        <div class="detail-actions">
+        <%= link_to "✏️ Modifier", edit_etudiant_path(@etudiant), class: "btn-primary" %>
+        <%= link_to "🗑️ Supprimer", etudiant_path(@etudiant), method: :delete,
+            data: { turbo_method: :delete, turbo_confirm: "Êtes-vous sûr de vouloir supprimer cet étudiant ?" },
+            class: "btn-danger" %>
+        <%= link_to "← Retour", etudiants_path, class: "btn-secondary" %>
+        </div>
+  </div>
+</div>

@@ -1,0 +1,36 @@
+<div class="container">
+  <div class="header">
+    <h1>Liste des Étudiants</h1>
+    <%= link_to "➕ Nouvel Étudiant", new_etudiant_path, class: "btn-primary" %>
+  </div>
+
+  <% if @etudiants.empty? %>
+    <div class="empty-state">
+      <p>Aucun étudiant inscrit pour le moment.</p>
+      <%= link_to "Ajouter le premier étudiant", new_etudiant_path, class: "btn-primary" %>
+    </div>
+  <% else %>
+    <div class="students-grid">
+      <% @etudiants.each do |etudiant| %>
+        <div class="student-card">
+          <div class="student-header">
+            <h3><%= etudiant.prenom %> <%= etudiant.nom %></h3>
+            <span class="badge"><%= etudiant.filiere %></span>
+          </div>
+          <div class="student-info">
+            <p>📧 <%= etudiant.email %></p>
+            <p>📞 <%= etudiant.numero_telephone %></p>
+            <p>🎂 <%= etudiant.date_naissance.strftime("%d/%m/%Y") %></p>
+          </div>
+          <div class="student-actions">
+            <%= link_to "Voir", etudiant_path(etudiant), class: "btn-secondary" %>
+            <%= link_to "Modifier", edit_etudiant_path(etudiant), class: "btn-secondary" %>
+            <%= link_to "Supprimer", etudiant_path(etudiant), method: :delete, 
+                data: { turbo_method: :delete, turbo_confirm: "Êtes-vous sûr ?" }, 
+                class: "btn-danger" %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+</div>
